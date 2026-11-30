@@ -13,7 +13,9 @@ import styles from "./Ondine.module.css";
  * loading screen. Any "Reserve" button on the page opens the same dialog.
  */
 const OFFER_TITLE = "You're invited";
-const IMAGE = { src: "/photos/banner-model.jpg", position: "50% 15%" }; // face and diamond necklace
+// The visible title is the festival lockup below; this line sits above it as "You're invited to the".
+// The hero banner (2.4:1, model on the right); the crop keeps her face and necklace in frame.
+const IMAGE = { src: "/photos/banner-wide-3840.webp", position: "82% 30%" };
 
 const OPEN_DELAY_MS = 900; // lets the loading screen fade out first
 
@@ -80,13 +82,24 @@ export function OfferPopup({ ready }: { ready: boolean }) {
         ) : (
           <form className={styles.offerForm} onSubmit={submit}>
             <div className={styles.offerHead}>
-              <span className={styles.offerEyebrow}>{EVENT.name} {EVENT.year}</span>
-              <h2 id="offer-title">{OFFER_TITLE}</h2>
-              <p className={styles.offerDates}>{EVENT.dateLabel} · {EVENT.sundays}</p>
-              <p>{EVENT.tagline}. {EVENT.leadOffer}, plus free certification and a private bridal consultation.</p>
-              <span className={styles.offerClock}>
-                <FestivalCountdown variant="inline" />
-              </span>
+              <span className={styles.offerKicker}>{OFFER_TITLE} to the</span>
+              {/* Same lockup as the hero banner: script "Dazzling", Ariens Nobela "Diamond Fest", gilt year. */}
+              <h2 id="offer-title" className={styles.offerLockup}>
+                <span className={styles.offerScript}>Dazzling</span>
+                <span className={styles.offerFest}>Diamond Fest</span>
+                <span className={styles.offerYear}>{EVENT.year}</span>
+              </h2>
+              <p className={styles.offerTag}>{EVENT.tagline}</p>
+              <div className={styles.offerWhen}>
+                <div className={styles.offerWhenDates}>
+                  <strong>{EVENT.heroDate.range}</strong>
+                  <span>{EVENT.heroDate.month}</span>
+                </div>
+                <span className={styles.offerClock}>
+                  <FestivalCountdown variant="inline" />
+                </span>
+              </div>
+              <p className={styles.offerSundays}>{EVENT.sundays}</p>
             </div>
 
             <ul className={styles.offerPerks}>

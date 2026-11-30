@@ -165,7 +165,7 @@ export function renderPhotos(c: CanvasRenderingContext2D, o: PhotoRenderOptions)
   const breathe = 1 + 0.012 * Math.sin(time * 0.35);
 
   // Wide camera
-  const fit = fitZoom(wide, W, H, narrow);
+  const fit = set.wide.fit === "cover" ? 1 : fitZoom(wide, W, H, narrow);
   const cam = interpolate(wideKeys(set, narrow, fit), p);
   const tz = clamp((cam.z - 1) / 1.6);
   const f = { x: lerp(W / 2, focal.x, tz), y: lerp(H / 2, focal.y, tz) };

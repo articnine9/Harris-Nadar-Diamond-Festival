@@ -2,21 +2,24 @@ import type { PhotoSet } from "./types";
 
 /**
  * The four Diamond Festival photos in /public/photos (WebP, from the shoot's DSC JPEGs).
- *   01 opening shot, 3504 × 2632 (DSC05147: side profile wearing the Cascade drop earring)
+ *   opening shot: banner-wide-3840.webp, 3840 × 1600 (the navy-saree banner, Topaz 2× upscale
+ *     of the 1920 × 800 original; full-quality copies in /images/banner-upscaled)
  *   03 earring, 02 pendant, 04 ring: 2632 × 3504 portrait (DSC05158, DSC05209, DSC05318)
  * Coordinates are 0–1 fractions of each image, measured from the photos themselves.
  * If you swap in new photos, update these points so the camera lands on the jewel.
  */
 export const PHOTOS: PhotoSet = {
   wide: {
-    src: "/photos/banner-wide.webp",
-    subject: { x: 0.56, y: 0.45 },
-    frameX: 0.5,
+    src: "/photos/banner-wide-3840.webp",
+    subject: { x: 0.8, y: 0.4 },
+    // Fill the whole screen height; the crop comes off the left (open sky), keeping the model whole.
+    fit: "cover",
+    frameX: 0.62,
     frameY: 0.5,
     points: [
-      { x: 0.62, y: 0.42 }, // Minimals: drop earring & stud detail
-      { x: 0.57, y: 0.66 }, // Bridal collection: layered diamond necklace
-      { x: 0.41, y: 0.82 }, // Customization: bespoke haath phool & handcraft
+      { x: 0.85, y: 0.34 }, // Minimals: drop earring & stud detail
+      { x: 0.81, y: 0.49 }, // Bridal collection: layered diamond necklace
+      { x: 0.69, y: 0.62 }, // Customization: bespoke haath phool & handcraft
     ],
   },
   closeups: [

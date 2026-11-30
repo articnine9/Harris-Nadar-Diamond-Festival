@@ -884,17 +884,45 @@
 .offerClose:hover { color: var(--o-title); }
 .offerImage { position: relative; height: clamp(140px, 22dvh, 190px); border-radius: 10px; overflow: hidden; background: #2a2440; margin-top: 18px; }
 .offerForm, .offerDone { display: grid; gap: 12px; }
-.offerHead { display: grid; gap: 6px; text-align: center; margin-bottom: 2px; }
+.offerHead { display: grid; gap: 8px; justify-items: center; text-align: center; margin-bottom: 2px; }
 .offer h2 { font-family: var(--script); font-weight: 400; color: var(--o-title); font-size: clamp(38px, 9vw, 48px); line-height: 1; margin: 0; text-wrap: balance; }
 .offer p { margin: 0; color: var(--o-muted); font-size: 13px; line-height: 1.5; text-wrap: balance; }
-.offerEyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--o-gold); }
-.offerDates { font-family: var(--mono); font-size: 10.5px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--o-title) !important; }
-.offerClock {
-  justify-self: center; margin-top: 2px; padding: 5px 12px; border-radius: 999px;
-  border: 1px solid var(--o-line); background: #f1eafd;
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--o-title);
+
+/* Festival lockup, matching the hero banner (script / Ariens Nobela caps / gilt year). */
+.offerKicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--o-gold); }
+.offer h2.offerLockup { display: grid; justify-items: center; gap: 0; font-family: inherit; font-size: inherit; line-height: 1; }
+.offerScript {
+  font-family: var(--script); font-weight: 400; color: var(--o-title);
+  font-size: clamp(46px, 11vw, 58px); line-height: 1.02; padding-inline: 0.12em;
 }
+.offerFest {
+  font-family: var(--display); font-weight: 400; color: var(--o-ink);
+  font-size: clamp(19px, 4.6vw, 24px); line-height: 1.1; letter-spacing: 0.16em; text-transform: uppercase;
+  margin-top: 2px; padding-left: 0.16em; /* balances the trailing letter-spacing so it centres */
+}
+.offerYear {
+  display: flex; align-items: center; gap: 12px; margin-top: 6px;
+  font-family: var(--display); font-size: 15px; letter-spacing: 0.32em; padding-left: 0.32em; color: var(--o-gold);
+}
+.offerYear::before, .offerYear::after { content: ""; width: 34px; height: 1px; }
+.offerYear::before { background: linear-gradient(90deg, transparent, var(--o-gold)); }
+.offerYear::after { background: linear-gradient(90deg, var(--o-gold), transparent); }
+.offerTag { font-family: var(--mono); font-size: 9.5px !important; letter-spacing: 0.2em; text-transform: uppercase; color: var(--o-muted) !important; }
+
+/* Dates and live countdown on one card. */
+.offerWhen {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 4px; padding: 10px 14px; border: 1px solid var(--o-line); border-radius: 12px; background: #fff;
+}
+.offerWhenDates { display: flex; align-items: baseline; gap: 10px; }
+.offerWhenDates strong { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--o-title); letter-spacing: 0.02em; }
+.offerWhenDates span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--o-gold); }
+.offerClock {
+  padding: 6px 12px; border-radius: 999px; background: var(--o-title); color: #fff;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+}
+.offerSundays { font-family: var(--mono); font-size: 9.5px !important; letter-spacing: 0.14em; text-transform: uppercase; color: var(--o-title) !important; }
+@media (max-width: 380px) { .offerWhen { justify-content: center; } }
 .offerPerks {
   list-style: none; margin: 0; padding: 10px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
   border: 1px solid var(--o-line); border-radius: 10px; background: #f6f1fd;

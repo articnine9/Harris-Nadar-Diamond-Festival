@@ -51,6 +51,12 @@ export type PhotoSet = {
     frameX?: number;
     /** Vertical point to centre the opening frame on (portrait photos crop top and bottom). Default 0.5. */
     frameY?: number;
+    /**
+     * How a photo wider than the screen opens on desktop. "width" (default) shows the whole
+     * width pinned to the top with a blurred extension below; "cover" fills the full screen
+     * height and crops the sides, using frameX to choose which side to keep.
+     */
+    fit?: "width" | "cover";
     /** Where each product's jewel sits in the wide photo. */
     points: [Norm, Norm, Norm];
   };

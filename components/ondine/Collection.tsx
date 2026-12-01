@@ -9,16 +9,17 @@ import type { PhotoSet, PhotoShot, Product } from "@/lib/ondine/types";
 import { useEnquiry } from "./Enquiry";
 import styles from "./Ondine.module.css";
 
-/** Close-up photo, cropped so the jewel stays in frame at any card width. */
+/** Card photo: the dedicated 4:5 crop when there is one, else the close-up cropped around the jewel. */
 function PhotoThumb({ product, shot }: { product: Product; shot: PhotoShot }) {
+  const position = shot.card ? "50% 50%" : `${shot.focus.x * 100}% ${shot.focus.y * 100}%`;
   return (
     <div className={styles.thumb}>
       <Image
-        src={shot.src}
+        src={shot.card ?? shot.src}
         alt={`${product.name} ${product.accent}, close-up`}
         fill
         sizes="(max-width: 900px) 100vw, 33vw"
-        style={{ objectFit: "cover", objectPosition: `${shot.focus.x * 100}% ${shot.focus.y * 100}%` }}
+        style={{ objectFit: "cover", objectPosition: position }}
       />
       <span className={styles.pieceOffer}>Festival offer</span>
     </div>

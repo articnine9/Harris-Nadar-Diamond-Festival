@@ -39,6 +39,8 @@ export type PhotoShot = {
   focus: Norm;
   /** Optional point for an animated twinkle (usually the brightest facet). */
   glint?: Norm;
+  /** Optional 4:5 portrait crop for the collection card. Without it the card crops `src` around `focus`. */
+  card?: string;
 };
 
 /** One wide establishing photo plus a close-up for each product, in product order. */

@@ -4,7 +4,10 @@ import type { PhotoSet } from "./types";
  * The four Diamond Festival photos in /public/photos (WebP, from the shoot's DSC JPEGs).
  *   opening shot: banner-wide-3840.webp, 3840 × 1600 (the navy-saree banner, Topaz 2× upscale
  *     of the 1920 × 800 original; full-quality copies in /images/banner-upscaled)
- *   03 earring, 02 pendant, 04 ring: 2632 × 3504 portrait (DSC05158, DSC05209, DSC05318)
+ *   close-ups, 3840 × 1600 (2.4:1) from the bridal shoot, used by the scroll story and the drawers:
+ *     03 earring (DSC08749), 02 necklace (DSC06727), 04 ring (DSC06863; native width 2632, enlarged)
+ *   collection cards, 1000 × 1250 (4:5): card-03 (DSC08737), card-02 (DSC06727), card-04 (DSC06863)
+ *   Keep each jewel left of centre in the close-ups: on desktop the product drawer covers the right ~46%.
  * Coordinates are 0–1 fractions of each image, measured from the photos themselves.
  * If you swap in new photos, update these points so the camera lands on the jewel.
  */
@@ -23,9 +26,12 @@ export const PHOTOS: PhotoSet = {
     ],
   },
   closeups: [
-    { src: "/photos/festival-03.webp", focus: { x: 0.567, y: 0.37 }, glint: { x: 0.565, y: 0.3 } },
-    { src: "/photos/festival-02.webp", focus: { x: 0.52, y: 0.58 }, glint: { x: 0.54, y: 0.54 } },
-    { src: "/photos/festival-04.webp", focus: { x: 0.382, y: 0.494 }, glint: { x: 0.37, y: 0.48 } },
+    // Minimals: pink drop earring
+    { src: "/photos/festival-03.webp", card: "/photos/card-03.webp", focus: { x: 0.625, y: 0.6 }, glint: { x: 0.622, y: 0.63 } },
+    // Bridal: rose-gold necklace, centre drop
+    { src: "/photos/festival-02.webp", card: "/photos/card-02.webp", focus: { x: 0.43, y: 0.55 }, glint: { x: 0.43, y: 0.49 } },
+    // Customization: pink-and-diamond ring
+    { src: "/photos/festival-04.webp", card: "/photos/card-04.webp", focus: { x: 0.53, y: 0.47 }, glint: { x: 0.53, y: 0.43 } },
   ],
 };
 

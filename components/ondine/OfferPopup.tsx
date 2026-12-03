@@ -18,6 +18,9 @@ const OFFER_TITLE = "You're invited";
 const IMAGE = { src: "/photos/banner-wide-3840.webp", position: "82% 30%" };
 
 const OPEN_DELAY_MS = 900; // lets the loading screen fade out first
+// On phones the popup covers the whole screen, so give visitors a few seconds with the page first.
+const MOBILE_OPEN_DELAY_MS = 6000;
+const MOBILE_QUERY = "(max-width: 760px)";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -36,7 +39,7 @@ export function OfferPopup({ ready }: { ready: boolean }) {
         openedRef.current = true;
         d.showModal();
       }
-    }, OPEN_DELAY_MS);
+    }, window.matchMedia(MOBILE_QUERY).matches ? MOBILE_OPEN_DELAY_MS : OPEN_DELAY_MS);
     return () => clearTimeout(t);
   }, [ready, ref]);
 

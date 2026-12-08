@@ -93,6 +93,21 @@ export const EVENT = {
     },
   ],
 
+  /**
+   * Shown only in the hero slider's second offer grid, in place of the SWA exchange: "UPTO 30% OFF*",
+   * a boxed "On MC For Gold Jewellery!" and "Exclusively for Our Existing Customers." under it.
+   */
+  goldOffer: {
+    id: "gold-mc",
+    tag: "Upto",
+    value: "30%",
+    unit: "Off*",
+    sub: "On making charges for gold jewellery",
+    note: "Exclusively for our existing customers.",
+    badge: "On MC For Gold Jewellery!",
+    footer: "Exclusively for Our Existing Customers.",
+  },
+
   /** Service inclusions shown in a slim strip under the four offers. */
   included: [
     {

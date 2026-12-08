@@ -5,16 +5,16 @@ import { EVENT } from "@/lib/ondine/event";
 import { useOffer } from "./offerContext";
 import styles from "./Ondine.module.css";
 
-type Offer = (typeof EVENT.offers)[number];
+type Offer = (typeof EVENT.offers)[number] | typeof EVENT.goldOffer;
 
 /**
  * One petal of the 2×2 offer poster: a big Ariens Nobela figure with "%" and "OFF" stacked beside it
  * (or "OFF / Per carat" under a rupee amount), an optional vertical "FLAT"/"UPTO" tag and the fine print.
  */
-function OfferCard({ offer }: { offer: Offer }) {
+export function OfferCard({ offer }: { offer: Offer }) {
   const star = offer.unit.includes("*") ? <sup className={styles.offerStar}>*</sup> : null;
   const percent = offer.value.endsWith("%");
-  const full = `${offer.tag ? `${offer.tag} ` : ""}${offer.value} off ${offer.sub}`;
+  const full = `${offer.tag ? `${offer.tag} ` : ""}${offer.value} off ${offer.sub}. ${offer.note}`;
 
   // "100% / Exchange on / SWA Diamonds / During the Exhibition"
   if (offer.unit === "Exchange") {
@@ -31,15 +31,17 @@ function OfferCard({ offer }: { offer: Offer }) {
           </span>
         </div>
         <span className={styles.offerSub} aria-hidden="true">{offer.note.split(".")[0]}</span>
-        <small className={styles.offerNote} aria-hidden="true">{offer.note.split(".").slice(1).join(".").trim()}</small>
       </li>
     );
   }
 
+  // "UPTO 30% OFF*" with a boxed "On MC For Gold Jewellery!" and a line of small print under it.
+  const badge = "badge" in offer ? offer : null;
+
   return (
     <li className={styles.offerCard} aria-label={full}>
       {/* As on the poster, a tagged offer ("FLAT 15%") carries its caption above the figure. */}
-      {percent && offer.tag && <span className={styles.offerSub} aria-hidden="true">{offer.sub}</span>}
+      {percent && offer.tag && !badge && <span className={styles.offerSub} aria-hidden="true">{offer.sub}</span>}
       <div className={styles.offerFigure} aria-hidden="true">
         {offer.tag && <span className={styles.offerFlag}>{offer.tag}</span>}
         {percent ? (
@@ -61,8 +63,24 @@ function OfferCard({ offer }: { offer: Offer }) {
         )}
       </div>
       {percent && !offer.tag && <span className={styles.offerSub} aria-hidden="true">{offer.sub}</span>}
-      <small className={styles.offerNote}>{offer.note}</small>
+      {badge && (
+        <>
+          <span className={styles.offerBadge} aria-hidden="true">{badge.badge}</span>
+          <span className={`${styles.offerSub} ${styles.offerSubLight}`} aria-hidden="true">{badge.footer}</span>
+        </>
+      )}
     </li>
+  );
+}
+
+/** The 2×2 petal grid on its own, shared by the offer section, the booking popup and the hero slider. */
+export function OfferPetals({ className, offers = EVENT.offers }: { className?: string; offers?: readonly Offer[] }) {
+  return (
+    <ol className={className ? `${styles.offerCards} ${className}` : styles.offerCards}>
+      {offers.map((offer) => (
+        <OfferCard key={offer.id} offer={offer} />
+      ))}
+    </ol>
   );
 }
 
@@ -85,11 +103,10 @@ export function Offers() {
         </div>
 
         <div className={styles.offerBlock}>
-          <ol className={styles.offerCards}>
-            {EVENT.offers.map((offer) => (
-              <OfferCard key={offer.id} offer={offer} />
-            ))}
-          </ol>
+          <div>
+            <OfferPetals />
+            <p className={styles.offerFootnote}>*Terms and conditions apply.</p>
+          </div>
 
           <aside className={styles.validity} aria-label="Offer validity">
             <span className={styles.validityEyebrow}>Offer Valid</span>

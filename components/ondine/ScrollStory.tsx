@@ -10,6 +10,7 @@ import type { StoryMode } from "@/lib/ondine/types";
 import { FestiveDecor } from "./FestiveDecor";
 import { ProductDrawer } from "./ProductDrawer";
 import { useOffer } from "./offerContext";
+import { HeroSlider } from "./HeroSlider";
 import styles from "./Ondine.module.css";
 
 type Props = {
@@ -171,25 +172,7 @@ export function ScrollStory({ images, mode }: Props) {
         {mode.kind === "photos" && <div className={styles.scrim} />}
 
         <div className={styles.hero} ref={heroRef} data-align={mode.kind === "photos" ? "right" : "left"}>
-          <div className={styles.heroEyebrow}>
-            <span className={styles.eyebrow}>D. Harris Nadar</span>
-            <span className={styles.heroEyebrowDot} aria-hidden="true" />
-            <span className={styles.eyebrow}>{EVENT.name} {EVENT.year}</span>
-          </div>
-          <h1 className={styles.heroTitle}>
-            <span className={styles.heroScript}>Dazzling</span>
-            <span className={styles.heroFest}>Diamond Fest</span>
-            <span className={styles.heroYear}>{EVENT.year}</span>
-          </h1>
-          <p className={styles.heroTag}>{EVENT.tagline}</p>
-          <div className={styles.heroDate}>
-            <strong>{EVENT.heroDate.range}</strong>
-            <span>{EVENT.heroDate.month}</span>
-          </div>
-          <p className={styles.heroLead}>
-            {EVENT.leadOffer}, plus free certification and private bridal consultations — {EVENT.durationLabel} only.
-          </p>
-          <p className={styles.heroSundays}>{EVENT.sundays}</p>
+          <HeroSlider />
           <div className={styles.heroActions}>
             <button className={styles.primary} type="button" onClick={openOffer}>Reserve your visit</button>
             <a className={styles.ghost} href="#offers">See the offers</a>

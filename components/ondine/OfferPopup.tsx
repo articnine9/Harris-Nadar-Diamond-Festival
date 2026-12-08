@@ -6,6 +6,8 @@ import { EVENT } from "@/lib/ondine/event";
 import { useDialogScrollLock } from "./Enquiry";
 import { FestivalCountdown } from "./Countdown";
 import { useOffer } from "./offerContext";
+import { FestLockup } from "./FestLockup";
+import { OfferPetals } from "./Offers";
 import styles from "./Ondine.module.css";
 
 /*
@@ -86,33 +88,16 @@ export function OfferPopup({ ready }: { ready: boolean }) {
           <form className={styles.offerForm} onSubmit={submit}>
             <div className={styles.offerHead}>
               <span className={styles.offerKicker}>{OFFER_TITLE} to the</span>
-              {/* Same lockup as the hero banner: script "Dazzling", Ariens Nobela "Diamond Fest", gilt year. */}
-              <h2 id="offer-title" className={styles.offerLockup}>
-                <span className={styles.offerScript}>Dazzling</span>
-                <span className={styles.offerFest}>Diamond Fest</span>
-                <span className={styles.offerYear}>{EVENT.year}</span>
-              </h2>
-              <p className={styles.offerTag}>{EVENT.tagline}</p>
-              <div className={styles.offerWhen}>
-                <div className={styles.offerWhenDates}>
-                  <strong>{EVENT.heroDate.range}</strong>
-                  <span>{EVENT.heroDate.month}</span>
-                </div>
-                <span className={styles.offerClock}>
-                  <FestivalCountdown variant="inline" />
-                </span>
-              </div>
-              <p className={styles.offerSundays}>{EVENT.sundays}</p>
+              {/* The banner lockup (Edwardian "D", Ariens Nobela, Regale, Montserrat dates) in the popup's violet ink. */}
+              <FestLockup as="h2" id="offer-title" className={styles.offerLockupBanner} />
+              <span className={styles.offerClock}>
+                <FestivalCountdown variant="inline" />
+              </span>
             </div>
 
-            <ul className={styles.offerPerks}>
-              {EVENT.offers.map((offer) => (
-                <li key={offer.id}>
-                  <strong>{offer.value}</strong> {offer.unit}
-                  <span>{offer.sub}</span>
-                </li>
-              ))}
-            </ul>
+            {/* The same four petals as the offer section, in the PSD's fonts. */}
+            <OfferPetals className={`${styles.petalsCompact} ${styles.petalsBlue}`} />
+            <p className={styles.offerPopupNote}>*Terms and conditions apply.</p>
 
             <input className={styles.offerInput} id="offer-phone" name="phone" type="tel" placeholder="Mobile Number *" aria-label="Mobile number"
               required autoComplete="tel" inputMode="tel" pattern="[+0-9 ()-]{10,16}" maxLength={16}

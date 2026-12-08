@@ -481,42 +481,75 @@
 
 /* 2×2 paper offer cards on the left, tall validity card on the right. */
 .offerBlock { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
-.offerCards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+/*
+ * The four offers as one poster: a 2×2 of pale-blue petals inside a thin frame. Each petal
+ * rounds the two corners that point along the frame's edges, so together they read as a
+ * four-leaf shape with square corners at the frame and in the centre.
+ */
+.offerCards {
+  --petal: clamp(46px, 7vw, 110px);
+  --petal-ink: #163a7c;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  border: 2px solid #6d90d8; background: rgba(214, 228, 255, 0.06);
+}
 .offerCard {
-  position: relative; isolation: isolate;
-  display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px;
-  background: linear-gradient(160deg, #ffffff 0%, #f4edfe 100%);
-  color: var(--violet-700);
-  border: 1px solid rgba(200, 162, 74, 0.34);
-  border-top: 3px solid var(--gold);
-  border-radius: 20px; padding: 24px 24px 20px;
-  box-shadow: 0 20px 44px rgba(13, 9, 40, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative; isolation: isolate; container-type: inline-size;
+  display: grid; align-content: center; justify-items: center; gap: 10px; text-align: center;
+  min-height: clamp(230px, 26vw, 300px);
+  padding: clamp(22px, 3vw, 34px) clamp(18px, 2.6vw, 30px) clamp(18px, 2.4vw, 26px);
+  background: linear-gradient(180deg, #ffffff 0%, #eaf1ff 42%, #c9dbff 100%);
+  color: var(--petal-ink);
+  border-radius: 0 var(--petal) 0 var(--petal);
+  box-shadow: inset 0 0 0 1px rgba(109, 144, 216, 0.35);
+  transition: filter 0.25s ease;
 }
-.offerCard::before {
-  content: ""; position: absolute; inset: 7px; border-radius: 13px; pointer-events: none; z-index: -1;
-  border: 1px solid rgba(91, 63, 168, 0.08);
+.offerCard:nth-child(2), .offerCard:nth-child(3) { border-radius: var(--petal) 0 var(--petal) 0; }
+.offerCard:hover { filter: brightness(1.03) saturate(1.05); }
+
+.offerFigure { display: flex; align-items: center; justify-content: center; gap: 1.8cqi; line-height: 0.8; }
+/*
+ * Poster type: Ariens Nobela for the figures, Poppins for the small print. Ariens Nobela ships in one
+ * hairline weight with no "₹", so a stroke thickens it to the poster's weight and Gloock supplies the rupee sign.
+ */
+.offerNum, .offerPct, .offerOff, .offerPer, .offerExLine {
+  font-family: var(--display), var(--font-poster-serif), Georgia, serif;
+  font-weight: 400; color: var(--petal-ink);
+  -webkit-text-stroke: 0.05em currentColor; paint-order: stroke fill;
 }
-.offerCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold);
-  box-shadow: 0 28px 56px rgba(13, 9, 40, 0.36);
+.offerPer, .offerExLine { -webkit-text-stroke-width: 0.035em; }
+.offerNum { font-size: 44cqi; line-height: 0.78; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+.offerStack { display: grid; justify-items: start; gap: 2.2cqi; }
+.offerPct { font-size: 17cqi; line-height: 0.8; }
+.offerOff { font-size: 15.5cqi; line-height: 0.8; text-transform: uppercase; letter-spacing: 0; }
+.offerStar { font-size: 0.55em; vertical-align: super; margin-left: 0.06em; }
+.offerFlag {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--font-poster-sans), var(--body); font-weight: 700; font-size: 11cqw; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--petal-ink); line-height: 1;
 }
-.offerTag {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; font-weight: 600;
-  text-transform: uppercase; color: var(--violet-600); min-height: 16px;
+/* "₹20,000" with "OFF  Per Carat" set underneath, as on the poster. */
+.offerMoney { display: grid; justify-items: center; gap: 4.5cqi; }
+.offerMoney .offerNum { font-size: 21cqi; line-height: 0.9; }
+.offerMoneyRow { display: flex; align-items: center; gap: 2.5cqi; }
+.offerMoneyRow .offerOff { font-size: 21cqi; line-height: 0.85; }
+.offerPer { font-size: 9.5cqi; line-height: 0.92; text-align: left; max-width: 3.4em; text-transform: capitalize; }
+/* "100% / Exchange on / SWA Diamonds" */
+.offerExchange { display: grid; justify-items: center; gap: 2.2cqi; }
+.offerExchange .offerNum { font-size: 27cqi; }
+.offerExLine { font-size: 11cqi; line-height: 1; }
+.offerBrand {
+  display: inline-flex; align-items: center; gap: 2.4cqi;
+  padding: 1.8cqi 4.5cqi; border: 1px dashed rgba(22, 58, 124, 0.38); border-radius: 10px;
+  font-family: var(--font-poster-sans), var(--body); font-weight: 600; font-size: 8.4cqi; letter-spacing: 0; color: var(--petal-ink);
+  background: rgba(255, 255, 255, 0.45);
 }
-.offerValue { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.offerValue strong {
-  font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.2vw, 56px);
-  line-height: 0.95; letter-spacing: 0.01em; color: var(--violet-900);
-}
-.offerValue em { font-family: var(--display); font-style: italic; font-size: clamp(20px, 2vw, 26px); color: var(--violet-600); }
-.offerSub { font-family: var(--body); font-weight: 500; font-size: 14.5px; letter-spacing: 0.01em; color: #4e427c; }
+.offerBrandLogo { width: auto; height: 1.55em; display: block; }
+.offerSub { font-family: var(--font-poster-sans), var(--body); font-weight: 500; font-size: clamp(14px, 6cqi, 20px); color: #232a3d; letter-spacing: 0; }
 .offerNote {
-  margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(91, 63, 168, 0.14);
+  max-width: 34ch; padding-top: 10px; border-top: 1px solid rgba(22, 58, 124, 0.16);
   font-family: var(--mono); font-size: 9px; line-height: 1.5;
-  letter-spacing: 0.06em; text-transform: uppercase; color: #6a5aa8;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #4a5f8f;
 }
 
 .validity {
@@ -843,9 +876,8 @@
   .offersHead { gap: 20px; }
   .offersTitle { font-size: clamp(30px, 8.4vw, 42px); }
   .offersScript { font-size: clamp(44px, 13vw, 62px); }
-  .offerCards { gap: 14px; }
-  .offerCard { padding: 20px 18px 18px; }
-  .offerValue strong { font-size: clamp(34px, 10vw, 48px); }
+  .offerCards { gap: 6px; --petal: clamp(34px, 11vw, 64px); }
+  .offerCard { min-height: 0; }
   .includedList { grid-template-columns: 1fr; gap: 16px; }
   .countdownInner { gap: 28px; padding: 26px 20px; border-radius: 18px; }
   .clock { width: 100%; }
@@ -881,6 +913,20 @@
   .footerWrap { grid-template-columns: 1fr; }
   .footerSocial { grid-auto-flow: row; }
   .offerCards { grid-template-columns: 1fr; }
+  /* One column: alternate the petals so the curves still swing left and right down the stack. */
+  .offerCard:nth-child(odd) { border-radius: 0 var(--petal) 0 var(--petal); }
+  .offerCard:nth-child(even) { border-radius: var(--petal) 0 var(--petal) 0; }
+  .offerCard { padding-block: 26px 20px; }
+  .offerNum { font-size: 30cqi; }
+  .offerMoney .offerNum { font-size: 18cqi; }
+  .offerMoneyRow .offerOff { font-size: 18cqi; }
+  .offerExchange .offerNum { font-size: 23cqi; }
+  .offerExLine { font-size: 8cqi; }
+  .offerBrand { font-size: 6.4cqi; }
+  .offerPer { font-size: 7cqi; }
+  .offerPct { font-size: 12cqi; }
+  .offerOff { font-size: 10.5cqi; }
+  .offerFlag { font-size: 7cqw; }
   .validity { justify-items: center; text-align: center; }
   .validityRule { width: 70%; }
   .clock { gap: 14px; }

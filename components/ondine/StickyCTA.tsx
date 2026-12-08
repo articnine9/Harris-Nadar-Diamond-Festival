@@ -11,7 +11,7 @@ export function StickyCTA() {
   return (
     <div className={styles.stickyCta} role="region" aria-label="Book a festival visit">
       <span>
-        {EVENT.shortDate} · Up to 30% off gold
+        {EVENT.shortDate} · ₹20,000 off per carat
       </span>
       <button className={styles.primary} type="button" onClick={openOffer}>
         Book Fest Visit

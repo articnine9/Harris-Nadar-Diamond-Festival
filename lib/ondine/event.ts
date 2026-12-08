@@ -50,9 +50,9 @@ export const EVENT = {
   dailyCap: 30,
 
   // Headline wording, used in sentences across the page.
-  leadOffer: "Up to 30% off gold jewellery and ₹20,000 off per carat",
+  leadOffer: "₹20,000 off per carat and 100% exchange on SWA Diamonds",
   offerShort: "Offer valid 17–24 Dec",
-  productOffer: "Festival offer: up to 30% off gold jewellery and ₹20,000 off per carat, 17–24 December.",
+  productOffer: "Festival offer: ₹20,000 off per carat and 100% exchange on SWA Diamonds, 17–24 December.",
   offerIntro:
     "Four ways to save at the showroom, from 17 to 24 December. Every offer is applied at the counter — reserve a slot and we will have the pieces ready.",
 
@@ -67,18 +67,19 @@ export const EVENT = {
       note: "On diamond solitaires. Terms and conditions apply.",
     },
     {
-      id: "gold",
-      tag: "Upto",
-      value: "30%",
-      unit: "Off*",
-      sub: "On gold jewellery",
-      note: "*On MRP. Only gold jewellery. Exclusive for our existing customers.",
+      // Shown as "100% / Exchange on / SWA Diamonds / During the Exhibition", as on the poster.
+      id: "exchange",
+      tag: "",
+      value: "100%",
+      unit: "Exchange",
+      sub: "On SWA Diamonds",
+      note: "During the exhibition. Terms and conditions apply.",
     },
     {
       id: "platinum",
       tag: "Flat",
       value: "15%",
-      unit: "Off",
+      unit: "Off*",
       sub: "Platinum making charges",
       note: "On platinum making charges during the festival.",
     },
@@ -86,7 +87,7 @@ export const EVENT = {
       id: "solitaire",
       tag: "",
       value: "10%",
-      unit: "Off",
+      unit: "Off*",
       sub: "On solitaire diamonds",
       note: "On solitaire diamond purchases during the festival.",
     },

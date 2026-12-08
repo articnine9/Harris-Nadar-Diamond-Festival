@@ -1,8 +1,70 @@
 "use client";
 
+import Image from "next/image";
 import { EVENT } from "@/lib/ondine/event";
 import { useOffer } from "./offerContext";
 import styles from "./Ondine.module.css";
+
+type Offer = (typeof EVENT.offers)[number];
+
+/**
+ * One petal of the 2×2 offer poster: a big Ariens Nobela figure with "%" and "OFF" stacked beside it
+ * (or "OFF / Per carat" under a rupee amount), an optional vertical "FLAT"/"UPTO" tag and the fine print.
+ */
+function OfferCard({ offer }: { offer: Offer }) {
+  const star = offer.unit.includes("*") ? <sup className={styles.offerStar}>*</sup> : null;
+  const percent = offer.value.endsWith("%");
+  const full = `${offer.tag ? `${offer.tag} ` : ""}${offer.value} off ${offer.sub}`;
+
+  // "100% / Exchange on / SWA Diamonds / During the Exhibition"
+  if (offer.unit === "Exchange") {
+    const brand = offer.sub.replace(/^on\s+/i, "");
+    return (
+      <li className={styles.offerCard} aria-label={`${offer.value} exchange on ${brand}, ${offer.note}`}>
+        <div className={styles.offerExchange} aria-hidden="true">
+          <strong className={styles.offerNum}>{offer.value}</strong>
+          <span className={styles.offerExLine}>Exchange on</span>
+          <span className={styles.offerBrand}>
+            {/* SWA monogram (public/photos/swa-logo.png, transparent, 696 × 524) then "Diamonds". */}
+            <Image className={styles.offerBrandLogo} src="/photos/swa-logo.png" alt="" width={696} height={524} sizes="128px" />
+            <span>{brand.replace(/^SWA\s*/i, "")}</span>
+          </span>
+        </div>
+        <span className={styles.offerSub} aria-hidden="true">{offer.note.split(".")[0]}</span>
+        <small className={styles.offerNote} aria-hidden="true">{offer.note.split(".").slice(1).join(".").trim()}</small>
+      </li>
+    );
+  }
+
+  return (
+    <li className={styles.offerCard} aria-label={full}>
+      {/* As on the poster, a tagged offer ("FLAT 15%") carries its caption above the figure. */}
+      {percent && offer.tag && <span className={styles.offerSub} aria-hidden="true">{offer.sub}</span>}
+      <div className={styles.offerFigure} aria-hidden="true">
+        {offer.tag && <span className={styles.offerFlag}>{offer.tag}</span>}
+        {percent ? (
+          <>
+            <strong className={styles.offerNum}>{offer.value.slice(0, -1)}</strong>
+            <span className={styles.offerStack}>
+              <span className={styles.offerPct}>%{star}</span>
+              <span className={styles.offerOff}>Off</span>
+            </span>
+          </>
+        ) : (
+          <span className={styles.offerMoney}>
+            <strong className={styles.offerNum}>{offer.value}</strong>
+            <span className={styles.offerMoneyRow}>
+              <span className={styles.offerOff}>Off</span>
+              <span className={styles.offerPer}>{offer.sub}{star ?? <sup className={styles.offerStar}>*</sup>}</span>
+            </span>
+          </span>
+        )}
+      </div>
+      {percent && !offer.tag && <span className={styles.offerSub} aria-hidden="true">{offer.sub}</span>}
+      <small className={styles.offerNote}>{offer.note}</small>
+    </li>
+  );
+}
 
 /** The four poster offers, the validity card and the service inclusions. */
 export function Offers() {
@@ -25,15 +87,7 @@ export function Offers() {
         <div className={styles.offerBlock}>
           <ol className={styles.offerCards}>
             {EVENT.offers.map((offer) => (
-              <li key={offer.id} className={styles.offerCard}>
-                <span className={styles.offerTag}>{offer.tag || "\u00a0"}</span>
-                <span className={styles.offerValue}>
-                  <strong>{offer.value}</strong>
-                  <em>{offer.unit}</em>
-                </span>
-                <span className={styles.offerSub}>{offer.sub}</span>
-                <small className={styles.offerNote}>{offer.note}</small>
-              </li>
+              <OfferCard key={offer.id} offer={offer} />
             ))}
           </ol>
 

@@ -11,7 +11,7 @@ import { OfferPetals } from "./Offers";
 import styles from "./Ondine.module.css";
 
 /*
- * The festival invitation, shown once per browser session shortly after the
+ * The festival invitation, shown once per browser session 20 seconds after the
  * loading screen. Any "Reserve" button on the page opens the same dialog.
  */
 const OFFER_TITLE = "You're invited";
@@ -19,10 +19,8 @@ const OFFER_TITLE = "You're invited";
 // The hero banner (2.4:1, model on the right); the crop keeps her face and necklace in frame.
 const IMAGE = { src: "/photos/banner-wide-3840.webp", position: "82% 30%" };
 
-const OPEN_DELAY_MS = 900; // lets the loading screen fade out first
-// On phones the popup covers the whole screen, so give visitors a few seconds with the page first.
-const MOBILE_OPEN_DELAY_MS = 6000;
-const MOBILE_QUERY = "(max-width: 760px)";
+// Visitors get 20 seconds with the page before the invitation opens, on phones and desktop alike.
+const OPEN_DELAY_MS = 20_000;
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -32,7 +30,7 @@ export function OfferPopup({ ready }: { ready: boolean }) {
   const openedRef = useRef(false);
   useDialogScrollLock(ref);
 
-  // Opens shortly after the loading screen has finished.
+  // Opens 20 seconds after the loading screen has finished.
   useEffect(() => {
     if (!ready || openedRef.current) return;
     const t = setTimeout(() => {
@@ -41,7 +39,7 @@ export function OfferPopup({ ready }: { ready: boolean }) {
         openedRef.current = true;
         d.showModal();
       }
-    }, window.matchMedia(MOBILE_QUERY).matches ? MOBILE_OPEN_DELAY_MS : OPEN_DELAY_MS);
+    }, OPEN_DELAY_MS);
     return () => clearTimeout(t);
   }, [ready, ref]);
 
